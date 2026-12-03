@@ -44,7 +44,8 @@
       event.preventDefault(); event.stopImmediatePropagation();
     }
   }, true);
-  new MutationObserver(() => {
+  new MutationObserver(records => {
+    if(window.notebookPerformance?.isContentMutationOnly(records))return;
     if (!queued) { queued = true; requestAnimationFrame(update); }
   }).observe(document.body, { childList: true, subtree: true });
   window.addEventListener('hashchange', update);

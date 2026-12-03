@@ -48,7 +48,8 @@
       action.click();
     }
   }
-  new MutationObserver(() => {
+  new MutationObserver(records => {
+    if(window.notebookPerformance?.isContentMutationOnly(records))return;
     if (!scheduled) { scheduled = true; requestAnimationFrame(update); }
   }).observe(document.body, { childList: true, subtree: true });
   window.addEventListener('hashchange', () => {

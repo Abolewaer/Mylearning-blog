@@ -6,6 +6,7 @@ function patchEditor(source) {
   if (!source.includes(marker) && source.split(anchor).length !== 2) throw Error('Decap editor integration changed; review the math bridge before building.');
   let result=source.includes(marker)?source:source.replace(anchor,'h=[G1()];'+marker+'let f=u();');
   const patches=[
+    ['Rn("img",{src:t,title:n,alt:r,...e.attributes,css:', 'Rn(window.NotebookLazyImage||"img",{src:t,title:n,alt:r,css:'],
     [')),u(e,n||void 0)}function n(e,t)', ')),((n)=>window.notebookAlignment?.readNode(n,e)||n)(u(e,n||void 0))}function n(e,t)'],
     ['return i}({type:"root",children:e});function n(e,t)', 'return window.notebookAlignment?.writeNode(i,n)||i}({type:"root",children:e});function n(e,t)'],
     ...['h0','s0','l0','u0','c0','d0','p0'].map(component=>['Rn('+component+',{...e.attributes,children:e.children})','Rn('+component+',{...e.attributes,style:e.style,children:e.children})']),

@@ -32,7 +32,7 @@
   function countText() {
     const edit=currentBody?.querySelector('[contenteditable="true"]');
     const raw=currentBody?.querySelector('textarea');
-    const text=edit?.innerText || raw?.value || '';
+    const text=edit?.textContent || raw?.value || '';
     footer.querySelector('.writing-count').textContent='正文 '+text.replace(/\s/g,'').length.toLocaleString()+' 字符';
   }
   document.addEventListener('input',event=>{
@@ -91,7 +91,8 @@
       if (metadata && field.querySelector('[class*="ControlErrorsList"] li')) setExpanded(true);
     }
   }
-  new MutationObserver(() => {
+  new MutationObserver(records => {
+    if(window.notebookPerformance?.isContentMutationOnly(records))return;
     if (!pending) { pending = true; requestAnimationFrame(update); }
   }).observe(document.getElementById('nc-root') || document.body, { childList: true, subtree: true });
   window.addEventListener('hashchange', update);
