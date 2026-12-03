@@ -5,7 +5,7 @@ updated: 2026-12-03 15:05:00
 categories:
   - 学习笔记
 ---
-# 从序列模型的本质出发，重新理解 Transformer
+# 从序列模型的本质出发，重新理解点积自注意力机制
 
 2017 年，随着《Attention Is All You Need》的发布，Transformer 为后来大语言模型（LLM）的发展奠定了重要的架构基础。
 
