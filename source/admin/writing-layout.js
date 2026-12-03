@@ -11,8 +11,18 @@
   tools.className = 'writing-tools';
   tools.setAttribute('aria-label', '写作布局');
   tools.hidden = true;
-  tools.innerHTML = '<div class="writing-brand"><strong>学习札记</strong><span class="writing-workflow-help">保存草稿 → 发布</span></div><div class="writing-view-actions"><a href="../" target="_blank" rel="noopener">返回博客 ↗</a><button type="button" class="writing-focus-button" aria-pressed="false">专注写作</button><button type="button" class="writing-info-button" aria-expanded="false">文章属性</button></div>';
+  tools.innerHTML = '<div class="writing-brand"><strong>学习札记</strong><span class="writing-workflow-help">保存草稿 → 发布</span></div><div class="writing-view-actions"><button type="button" class="writing-center-button" aria-label="居中对齐" title="居中对齐，再次点击恢复左对齐" aria-pressed="false">居中</button><a href="../" target="_blank" rel="noopener">返回博客 ↗</a><button type="button" class="writing-focus-button" aria-pressed="false">专注写作</button><button type="button" class="writing-info-button" aria-expanded="false">文章属性</button></div>';
   document.body.append(tools);
+  const centerButton=tools.querySelector('.writing-center-button');
+  function updateAlignment() {
+    const rich=Boolean(document.querySelector('.writing-body [data-slate-editor=true]'));
+    const state=window.notebookAlignment?.state()||{};
+    centerButton.disabled=!rich||!state.enabled;
+    centerButton.setAttribute('aria-pressed',String(rich&&!!state.centered));
+  }
+  centerButton.onmousedown=event=>event.preventDefault();
+  centerButton.onclick=()=>{window.notebookAlignment?.toggle();updateAlignment();};
+  window.addEventListener('notebook-alignment-change',updateAlignment);
   const button = tools.querySelector('.writing-info-button');
   const focusButton=tools.querySelector('.writing-focus-button');
   const footer=document.createElement('div');footer.className='writing-statusbar';footer.hidden=true;
@@ -65,6 +75,7 @@
     if(!active)setFocus(false);
     if (!active) return;
     bodyField.classList.add('writing-body');
+    updateAlignment();
     const fields = bodyField.parentElement;
     fields.classList.add('writing-fields');
     if(currentBody!==bodyField){currentBody=bodyField;countText();}

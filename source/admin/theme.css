@@ -211,3 +211,5 @@ body{background:#fff!important;color:#171c24!important;--nb-bg:#fff;--nb-panel:#
 .notebook-inline-formula.notebook-display-formula{display:block;width:100%;margin:8px 0}
 
 .writing-body [data-slate-inline=true]:has(.notebook-display-formula){display:block!important;width:100%}
+
+.writing-tools .writing-center-button[aria-pressed=true]{background:#d4edff!important;color:#0867ad!important;border-color:#84c6f0!important}.writing-tools .writing-center-button:disabled{opacity:.45;cursor:default}
