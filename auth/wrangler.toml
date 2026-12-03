@@ -4,7 +4,7 @@ compatibility_date = "2026-09-16"
 
 [vars]
 SITE_ORIGIN = "https://abolewaer.github.io"
-MIMO_MODEL = "mimo-v2.5"
+MIMO_MODEL = "mimo-v2.6-flash"
 
 [[durable_objects.bindings]]
 name = "QUOTAS"

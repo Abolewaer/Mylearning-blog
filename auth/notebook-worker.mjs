@@ -167,7 +167,21 @@ export async function handleNotebook(request, env, fetcher = fetch) {
           ...history, { role: 'user', content: context + '\n用户问题：' + data.question }
         ] }), signal: AbortSignal.timeout(45000)
       });
-      if (!response.ok) return json({ error: '模型服务暂时不可用，请稍后重试' },502,origin);
+      if (!response.ok) {
+        let detail = '';
+        try { detail = String((await response.json())?.error?.message || ''); } catch {}
+        // Return actionable categories, never upstream text that may echo secrets.
+        const error = response.status === 400 && /unsupported model|model.*(?:not found|does not exist|deprecated|retired)/i.test(detail)
+          ? '当前 MiMo 模型已不可用，请联系作者更新模型配置。'
+          : response.status === 401 || response.status === 403
+            ? 'MiMo 密钥无效或没有当前模型的访问权限，请作者检查配置。'
+            : response.status === 402
+              ? 'MiMo API 可用余额不足，请检查此密钥所属账户的 API 余额。'
+              : response.status === 429
+                ? 'MiMo 调用过快或模型额度受限，请稍后重试。'
+                : '模型服务暂时不可用，请稍后重试';
+        return json({ error },502,origin);
+      }
       const result = await response.json();
       const reply = result.choices?.[0]?.message?.content;
       if (typeof reply !== 'string' || !reply.trim()) return json({ error: '模型未返回有效回答，请重试' },502,origin);

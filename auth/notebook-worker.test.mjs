@@ -106,3 +106,23 @@ test('writing proxy keeps GitHub secret server-side and restricts repository and
  await handleNotebook(request('/owner/revoke',{id:list.currentId},{Authorization:'Bearer '+token}),env);
  assert.equal((await handleNotebook(req('/user'),env,upstream)).status,401);assert.equal(calls,2);
 });
+
+test('provider failures give safe actionable errors and owner leases are released',async()=>{
+  const cases=[
+    [400,{error:{message:'Unsupported model mimo-v2.5 test-key'}},'模型已不可用'],
+    [401,{error:{message:'invalid api key test-key'}},'密钥无效'],
+    [403,{error:{message:'forbidden test-key'}},'访问权限'],
+    [402,{error:{message:'balance test-key'}},'余额不足'],
+    [429,{error:{message:'quota test-key'}},'调用过快'],
+    [500,{error:{message:'server test-key'}},'暂时不可用']
+  ];
+  const env=environment(),token=await ownerSession(env);
+  for(const [status,data,text] of cases){
+    const r=await handleNotebook(request('/chat',question,{Authorization:'Bearer '+token}),env,async()=>Response.json(data,{status}));
+    assert.equal(r.status,502);
+    const result=await r.json();assert.ok(result.error.includes(text));
+    assert.doesNotMatch(JSON.stringify(result),/test-key/);
+  }
+  const r=await handleNotebook(request('/chat',question,{Authorization:'Bearer '+token}),env,async()=>Response.json({choices:[{message:{content:'恢复正常'}}]}));
+  assert.equal(r.status,200);
+});

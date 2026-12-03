@@ -4,7 +4,7 @@
 
 后台直接验证作者密码；浏览器只持有可撤销的博客设备凭证。编辑器使用 `/github` 服务端代理读写固定仓库 `Abolewaer/Mylearning-blog`。GitHub Token 与 MiMo Key 都只保存在 Cloudflare Secrets，不下发浏览器。旧 `/auth` 和 `/owner/writing-token` 入口返回 410。
 
-服务部署：`npx wrangler deploy --config auth/wrangler.toml`。Secrets 为 OWNER_PIN、SESSION_SECRET、MIMO_API_KEY、GITHUB_TOKEN。保持 SESSION_SECRET 不变才能保留现有设备登录。模型为 mimo-v2.5。
+服务部署：`npx wrangler deploy --config auth/wrangler.toml`。Secrets 为 OWNER_PIN、SESSION_SECRET、MIMO_API_KEY、GITHUB_TOKEN。保持 SESSION_SECRET 不变才能保留现有设备登录。模型为 mimo-v2.6-flash（2026-12-03 已验证调用成功；旧 mimo-v2.5 已下线）。
 
 前端 source/assistant/settings.json 的 endpoint 和 source/admin/settings.json 的 oauthBaseUrl 指向同一个 Worker。oauthBaseUrl 字段为历史名称，现在仅代表作者服务地址，不再执行 OAuth。
 
