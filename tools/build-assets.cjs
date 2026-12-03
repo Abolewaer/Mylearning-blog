@@ -16,3 +16,10 @@ require('esbuild').buildSync({
   entryPoints: [path.join(root, 'lib/assistant.js')], bundle: true, minify: true,
   platform: 'browser', outfile: path.join(root, 'source/js/notebook-assistant.js'), legalComments: 'eof'
 });
+
+// Expose only the active editor and its native transforms to the optional math plugin.
+const editorPath = path.join(root, 'source/admin/vendor/decap-cms.js');
+const {patchEditor} = require('./patch-editor.cjs');
+const editorSource = fs.readFileSync(editorPath, 'utf8');
+const patchedEditor = patchEditor(editorSource);
+if (patchedEditor !== editorSource) fs.writeFileSync(editorPath, patchedEditor);

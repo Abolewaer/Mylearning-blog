@@ -61,3 +61,27 @@ test('all formula delimiters normalize escaped subscripts, including doubled bra
   assert.equal(normalizeTex(slash+'text{file'+slash+'_name}+h'+slash+'_{t-1}'),slash+'text{file'+slash+'_name}+h_{t-1}');
   assert.equal(blockPattern.exec('前面的文字'+nl+nl+'$$x$$'),null);
 });
+
+test('live typing waits for complete delimiters and leaves unfinished text intact',()=>{
+  const {findTypedFormula,bracketPairs}=require('../lib/math-formats.cjs');
+  for(const p of [{open:'$$',close:'$$'},{open:'$',close:'$'},...bracketPairs]) {
+    const source=p.open+'h_t=f(x_t,h_{t-1})'+p.close;
+    assert.equal(findTypedFormula(source.slice(0,-1)),null);
+    const found=findTypedFormula('前文 '+source+' 后文');
+    assert.equal(found.start,3);assert.equal(found.end,3+source.length);
+    assert.equal(found.data.tex,'h_t=f(x_t,h_{t-1})');
+  }
+  assert.equal(findTypedFormula(String.raw`\$20`),null);
+  assert.equal(findTypedFormula('$$'),null);
+});
+
+test('the pinned editor build exposes the native math extension exactly once',()=>{
+  const fs=require('node:fs'),vm=require('node:vm');
+  const {patchEditor}=require('../tools/patch-editor.cjs');
+  const vendor=fs.readFileSync(require.resolve('../source/admin/vendor/decap-cms.js'),'utf8');
+  const patched=patchEditor(vendor);
+  assert.equal((patched.match(/window\.notebookEnhanceEditor/g)||[]).length,1);
+  assert.equal(patchEditor(patched),patched);
+  assert.throws(()=>patchEditor('unexpected upstream version'),/integration changed/);
+  new vm.Script(patched);
+});

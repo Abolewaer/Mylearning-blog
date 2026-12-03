@@ -207,3 +207,5 @@ body{background:#fff!important;color:#171c24!important;--nb-bg:#fff;--nb-panel:#
 .writing-document #nc-root .writing-body .notebook-math-block [class*=TopBarContainer]{display:none!important}
 .writing-document #nc-root .writing-body .notebook-math-block [id]{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
 .writing-document #nc-root .writing-body .notebook-math-block .katex-display{margin:.4em 0!important}
+
+.notebook-inline-formula.notebook-display-formula{display:block;width:100%;margin:8px 0}
