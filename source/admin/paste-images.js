@@ -37,6 +37,7 @@
       return blob && blob.size < file.size ? blob : file;
     } finally { bitmap.close(); }
   }
+  window.prepareNotebookImage = async file => read(await prepare(file));
   window.installImageSaveGuard = function () {
     window.CMS.registerEventListener({ name: 'preSave', handler: ({ entry }) => {
       if (busy) throw new Error('图片仍在处理中，请等图片插入后再保存。');

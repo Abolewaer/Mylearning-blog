@@ -85,3 +85,38 @@ test('the pinned editor build exposes the native math extension exactly once',()
   assert.throws(()=>patchEditor('unexpected upstream version'),/integration changed/);
   new vm.Script(patched);
 });
+
+test('independent backslash-wrapped equations keep internal TeX commands intact',()=>{
+  const {readFormula,findTypedFormula,barePattern}=require('../lib/math-formats.cjs');
+  const slash=String.fromCharCode(92),nl=String.fromCharCode(10);
+  const tex='h_t=f'+slash+'_'+slash+'theta(x_t,h'+slash+'_{t-1})';
+  for(const source of [slash+tex+slash,slash+nl+tex+nl+slash]) {
+    assert.equal(readFormula(source).tex,'h_t=f_'+slash+'theta(x_t,h_{t-1})');
+    assert.equal(barePattern.exec(source)[0],source);
+    const html=md.render(source);assert.match(html,/class="katex"/);assert.doesNotMatch(html,/katex-error/);
+    assert.equal(findTypedFormula(source),null);
+    assert.ok(findTypedFormula(source,{bare:true}));
+    assert.doesNotMatch(md.render('`'+source.replaceAll(nl,' ')+'`'),/class="katex"/);
+  }
+  assert.equal(barePattern.exec('C:'+slash+'Users'+slash+'admin'),null);
+  assert.equal(barePattern.exec(slash+'普通文字'+slash),null);
+});
+
+test('pasting a three-line backslash formula uses a native formula fragment, not separate paragraphs',()=>{
+  const {enhanceEditor}=require('../lib/editor-live-math.cjs');
+  const slash=String.fromCharCode(92),nl=String.fromCharCode(10);
+  const source=slash+nl+'h_t=f'+slash+'_'+slash+'theta(x_t,h'+slash+'_{t-1})'+nl+slash;
+  let fragment,forwarded;
+  const editor={insertData:data=>{forwarded=data;},insertBreak(){},normalizeNode(){}};
+  enhanceEditor(editor,{Editor:{},Text:{},ReactEditor:{},Transforms:{insertFragment:(editor,value)=>{fragment=value;}}});
+  editor.insertData({getData:type=>type==='text/plain'?source:'<p>rich clipboard</p>'});
+  assert.equal(fragment.length,1);
+  assert.equal(fragment[0].children[0].data.shortcodeData.tex,'h_t=f_'+slash+'theta(x_t,h_{t-1})');
+  assert.equal(fragment[0].children[0].data.shortcodeData.display,true);
+  const ordinary={getData:()=> 'ordinary text'};editor.insertData(ordinary);assert.equal(forwarded,ordinary);
+  editor.selection={};fragment=null;
+  const codeEditor={selection:{},insertData:data=>{forwarded=data;},insertBreak(){},normalizeNode(){}};
+  enhanceEditor(codeEditor,{Editor:{nodes:()=>[[{code:true},[0]]]},Text:{},ReactEditor:{},Transforms:{insertFragment:()=>{throw Error('Code must stay literal');}}});
+  codeEditor.insertData({getData:()=>source});
+  assert.equal(fragment,null);
+});
