@@ -185,3 +185,13 @@ body{background:#fff!important;color:#171c24!important;--nb-bg:#fff;--nb-panel:#
 @media(max-width:1100px){.writing-document .writing-tools{left:0;width:auto;top:66px;height:40px}.writing-document .writing-view-actions{justify-content:flex-end}.writing-document #nc-root .writing-body [class*="ToolbarContainer"]{top:106px;right:0;min-height:50px}.writing-document #nc-root [class*="EditorContainer"]{padding-top:156px!important}}
 @media(max-width:900px){.writing-document.writing-info-open #nc-root .writing-fields{grid-template-columns:minmax(0,1fr)}.writing-document #nc-root .writing-title{padding:16px 18px 6px!important}.writing-document #nc-root .writing-body{padding:0 18px 24px!important}}
 @media(max-width:600px){.writing-document #nc-root .writing-body [class*="ToolbarContainer"]{padding:5px!important;min-height:74px}.writing-document #nc-root [class*="EditorContainer"]{padding-top:180px!important}.writing-document #nc-root .writing-title input{font-size:23px!important}.writing-document #nc-root .writing-title{padding:12px 12px 5px!important}.writing-document #nc-root .writing-body{padding:0 12px 24px!important}}
+
+/* No browser focus rectangle around the writing canvas; keep caret and selection. */
+.writing-document #nc-root .writing-body [contenteditable=true],
+.writing-document #nc-root .writing-body [contenteditable=true]:focus,
+.writing-document #nc-root .writing-body [contenteditable=true]:focus-visible,
+.writing-document #nc-root .writing-body textarea:focus,
+.writing-document #nc-root .writing-title input:focus{outline:none!important;box-shadow:none!important}
+.writing-document #nc-root .writing-body .cms-editor-visual:focus-within,
+.writing-document #nc-root .writing-body [class$="-Editor"]:focus-within,
+.writing-document #nc-root .writing-body .css-lshhuz:focus-within{outline:none!important;box-shadow:none!important;border-color:transparent!important}
