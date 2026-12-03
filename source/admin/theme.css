@@ -162,3 +162,26 @@ body{background:#fff!important;color:#171c24!important;--nb-bg:#fff;--nb-panel:#
 #nc-root [class*="FieldLabel"],#nc-root .css-a8jran-container,#nc-root .css-lshhuz,#nc-root .css-5hiu9n,#nc-root .css-an6rk3{background:#fff!important;color:#263c51!important;border-color:#d2e2ef!important}
 .writing-document #nc-root .writing-body .css-lshhuz{padding:1px!important;background:#fff!important;border-color:#d9e5ef!important}
 #nc-root [class*="BackArrow"],#nc-root [class*="BackStatusUnchanged"]{color:#2285bd!important}
+
+/* Full-width workbench: formatting stays at the top; no narrow paper card. */
+.writing-document .writing-tools{top:66px;left:auto;right:0;width:310px;height:50px;padding:0 10px;background:#f0f7fd;box-shadow:none;border-bottom:1px solid #cedfec}
+.writing-document .writing-brand{display:none}
+.writing-document .writing-view-actions{gap:6px;margin:0;width:100%;justify-content:flex-end}
+.writing-document .writing-view-actions a{font-size:11px}
+.writing-document .writing-tools .writing-view-actions button{padding:7px 9px;font-size:12px}
+.writing-document #nc-root [class*="EditorContainer"]{padding-top:116px!important;background:#fff!important}
+.writing-document #nc-root [class*="ControlPaneContainer"]:not(.writing-fields){padding:0 0 42px!important;background:#fff!important}
+.writing-document #nc-root .writing-fields,.writing-document.writing-focus #nc-root .writing-fields,.writing-document.writing-info-open #nc-root .writing-fields{max-width:none!important;width:100%!important;margin:0!important;column-gap:0}
+.writing-document #nc-root .writing-title{padding:18px 28px 8px!important;border:0!important;border-radius:0;box-shadow:none;background:#fff!important}
+.writing-document #nc-root .writing-title input{font-size:27px!important;padding:7px 0!important;border-bottom:1px solid #e5edf4!important}
+.writing-document #nc-root .writing-body{padding:0 28px 32px!important;border:0!important;box-shadow:none;background:#fff!important}
+.writing-document #nc-root .writing-body [contenteditable=true]{min-height:calc(100dvh - 235px)!important;padding:12px 0!important;font-size:18px!important;line-height:1.85!important}
+.writing-document #nc-root .writing-body [contenteditable=true] [contenteditable=true]{min-height:0!important;padding:0!important}
+.writing-document #nc-root .writing-body [class*="ToolbarContainer"]{position:fixed!important;top:66px;left:0;right:310px;width:auto!important;max-width:none!important;min-height:50px;z-index:99;margin:0!important;padding:8px 14px!important;background:#f0f7fd!important;border:0!important;border-bottom:1px solid #cedfec!important;border-radius:0!important;box-shadow:none!important}
+.writing-document #nc-root .writing-body .cms-editor-visual,.writing-document #nc-root .writing-body .css-lshhuz{border:0!important;padding:0!important}
+.writing-document.writing-info-open #nc-root .writing-fields{grid-template-columns:minmax(0,1fr) 280px}
+.writing-document #nc-root .writing-metadata{margin:0 14px 12px!important;border-radius:6px}
+.writing-document #nc-root .writing-body [class*="ControlHint"]{margin-top:12px!important}
+@media(max-width:1100px){.writing-document .writing-tools{left:0;width:auto;top:66px;height:40px}.writing-document .writing-view-actions{justify-content:flex-end}.writing-document #nc-root .writing-body [class*="ToolbarContainer"]{top:106px;right:0;min-height:50px}.writing-document #nc-root [class*="EditorContainer"]{padding-top:156px!important}}
+@media(max-width:900px){.writing-document.writing-info-open #nc-root .writing-fields{grid-template-columns:minmax(0,1fr)}.writing-document #nc-root .writing-title{padding:16px 18px 6px!important}.writing-document #nc-root .writing-body{padding:0 18px 24px!important}}
+@media(max-width:600px){.writing-document #nc-root .writing-body [class*="ToolbarContainer"]{padding:5px!important;min-height:74px}.writing-document #nc-root [class*="EditorContainer"]{padding-top:180px!important}.writing-document #nc-root .writing-title input{font-size:23px!important}.writing-document #nc-root .writing-title{padding:12px 12px 5px!important}.writing-document #nc-root .writing-body{padding:0 12px 24px!important}}
