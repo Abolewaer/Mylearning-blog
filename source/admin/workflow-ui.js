@@ -34,7 +34,7 @@
         button.title = '保存修改为草稿，前台保持原版本；之后点击发布才会公开更新。';
       }
     }
-    const hint = document.querySelector('.writing-tools span');
+    const hint = document.querySelector('.writing-workflow-help');
     const help = '保存草稿 → 发布 · 发布后才会更新前台';
     if (hint && hint.textContent !== help) hint.textContent = help;
   }

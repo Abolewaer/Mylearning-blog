@@ -64,3 +64,101 @@ body{background:#090f15!important;color:#d8e8df!important;font-family:SimHei,"He
 .notebook-review-navigation { display:none !important; }
 .notebook-draft-badge { font-size:0 !important; }
 .notebook-draft-badge::after { content:'草稿'; font-size:11px; }
+
+/* Document studio: a quiet shell, native editing tools and a real paper surface. */
+.writing-tools{top:66px;height:62px;padding:0 28px;background:#102329;gap:20px;box-shadow:0 4px 14px #0002}
+.writing-brand{display:flex;align-items:center;gap:22px;min-width:0}
+.writing-brand strong{font-size:18px;color:#b9f0dc;letter-spacing:.1em}
+.writing-workflow-help{white-space:nowrap}
+.writing-view-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.writing-view-actions a{font-size:12px;color:#a9c8bd;text-decoration:none;white-space:nowrap}
+.writing-tools .writing-view-actions button{margin:0;border-radius:6px;padding:8px 14px;background:transparent;border-color:#40625d;color:#d6e9e2;white-space:nowrap}
+.writing-tools button[aria-pressed=true],.writing-tools button[aria-expanded=true]{background:#254c43;border-color:#90d2b6;color:#d6ffe8}
+.writing-statusbar{position:fixed;bottom:0;left:0;right:0;height:30px;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#102329;color:#a8beb6;font:12px/1.5 SimHei,sans-serif;border-top:1px solid #2b4844}
+.writing-statusbar[hidden]{display:none}
+.writing-document>.admin-return-blog{display:none}
+.writing-document #nc-root [class*="EditorContainer"]{padding-top:128px!important}
+.writing-document #nc-root [class*="ControlPaneContainer"]:not(.writing-fields){padding:30px 30px 70px!important;background:#1b292e!important;max-width:none!important}
+.writing-document #nc-root .writing-fields{display:grid;grid-template-columns:minmax(0,1fr);max-width:880px!important;padding:0!important;margin:0 auto!important;background:transparent!important;border:0;box-shadow:none;gap:0}
+.writing-document #nc-root .writing-title{grid-column:1;grid-row:1;order:initial;padding:36px 54px 10px!important;margin:0!important;background:#fffefa!important;border:1px solid #d9e1dc!important;border-bottom:0!important;border-radius:5px 5px 0 0;box-shadow:0 10px 32px #0002}
+.writing-document #nc-root .writing-title input{font-size:30px!important;color:#203d3b!important;caret-color:#168e7b;border-bottom:1px solid #dce5df!important;letter-spacing:.01em}
+.writing-document #nc-root .writing-body{grid-column:1;grid-row:2 / 7;order:initial;padding:0 54px 54px!important;margin:0!important;background:#fffefa!important;border:1px solid #d9e1dc!important;border-top:0!important;box-shadow:0 12px 30px #0002}
+.writing-document #nc-root .writing-body>[class*="ControlTopbar"]{display:none!important}
+.writing-document #nc-root .writing-body .cms-editor-visual{border:0!important;box-shadow:none!important;background:transparent!important}
+.writing-document #nc-root .writing-body [contenteditable=true]{min-height:calc(100vh - 350px)!important;background:#fffefa!important;color:#263b3b!important;caret-color:#118e79;padding:24px 0!important;font-size:17px!important;line-height:1.95!important}
+.writing-document #nc-root .writing-body [contenteditable=true] p,.writing-document #nc-root .writing-body [contenteditable=true] li,.writing-document #nc-root .writing-body [contenteditable=true] span,.writing-document #nc-root .writing-body [contenteditable=true] h1,.writing-document #nc-root .writing-body [contenteditable=true] h2,.writing-document #nc-root .writing-body [contenteditable=true] h3{color:#263b3b!important}
+.writing-document #nc-root .writing-body [contenteditable=true] code{background:#edf3ee!important;color:#126958!important;padding:2px 4px;border-radius:3px}
+.writing-document #nc-root .writing-body [class*="ToolbarContainer"]{background:#f2f6f2!important;border:1px solid #dbe5de!important;border-radius:6px;box-shadow:none!important;padding:8px!important;position:sticky;top:0;z-index:6;flex-wrap:wrap}
+.writing-document #nc-root .writing-body [class*="ToolbarContainer"] button{background:transparent!important;border-radius:4px!important;color:#31554b!important}
+.writing-document #nc-root .writing-body [class*="ToolbarContainer"] button:hover{background:#dcebe1!important}
+.writing-document #nc-root .writing-body [class*="ControlHint"]{color:#688076!important;margin-top:20px}
+.writing-document #nc-root .writing-body textarea{background:#fffefa!important;color:#263b3b!important;line-height:1.9!important}
+.writing-document #nc-root .writing-body [contenteditable=true] [class*="ControlContainer"]{border-radius:5px;border:1px solid #d1e1d7!important}
+.writing-document.writing-info-open #nc-root .writing-fields{max-width:1180px!important;grid-template-columns:minmax(0,1fr) 256px;grid-template-rows:auto repeat(4,max-content) minmax(0,1fr);column-gap:22px}
+.writing-document #nc-root .writing-metadata{grid-column:2;grid-row:var(--info-row);order:initial;margin:0 0 12px!important;border-radius:8px;padding:16px!important;background:#12272c!important;border:1px solid #36544e;align-self:start}
+.writing-document.writing-focus #nc-root .writing-fields{max-width:960px!important}
+
+.writing-document #nc-root [class*="ControlPaneContainer"]{scrollbar-color:#6d8f81 #1b292e}
+@media(max-width:900px){.writing-tools{padding:0 12px}.writing-brand{gap:8px}.writing-tools .writing-workflow-help{display:none}.writing-document #nc-root [class*="ControlPaneContainer"]:not(.writing-fields){padding:18px 12px 60px!important}.writing-document #nc-root .writing-title{padding:26px 28px 8px!important}.writing-document #nc-root .writing-body{padding:0 28px 36px!important}.writing-document.writing-info-open #nc-root .writing-fields{grid-template-columns:minmax(0,1fr);gap:0}.writing-document #nc-root .writing-metadata{grid-column:1;grid-row:auto}.writing-document.writing-info-open #nc-root .writing-title{grid-row:1}.writing-document.writing-info-open #nc-root .writing-body{grid-row:6}}
+@media(max-width:600px){.writing-brand strong{font-size:14px}.writing-view-actions{gap:6px}.writing-view-actions a{display:none}.writing-tools .writing-view-actions button{padding:7px 8px;font-size:12px}.writing-document #nc-root .writing-title{padding:20px 16px 8px!important}.writing-document #nc-root .writing-body{padding:0 16px 24px!important}.writing-document #nc-root .writing-title input{font-size:23px!important}.writing-statusbar{padding:0 12px}.writing-statusbar span:last-child{display:none}}
+
+.writing-document #nc-root .writing-metadata [class*=DateTimeControl]{display:flex;flex-wrap:wrap;gap:8px}
+.writing-document #nc-root .writing-metadata input{min-width:0!important;max-width:100%;box-sizing:border-box}
+.writing-document #nc-root .writing-metadata input[type=datetime-local]{flex:1 1 100%;width:100%}
+.writing-document #nc-root .writing-metadata [class*=Buttons]{display:flex;justify-content:flex-end;gap:6px;width:100%}
+.writing-document #nc-root .writing-metadata button{padding:5px 12px!important;border-radius:4px!important}
+.writing-document #nc-root .writing-body .cms-editor-visual>div{border-color:#dce5df!important}
+
+.writing-document #nc-root .writing-body [contenteditable=true]{border-color:#dce5df!important}
+.writing-document #nc-root .writing-body [contenteditable=true] [class*=ControlContainer],.writing-document #nc-root .writing-body [contenteditable=true] [class*=ObjectWidget]{background:#f1f5f1!important;color:#284b40!important}
+.writing-document #nc-root .writing-body [contenteditable=true] [class*=ControlTopbar],.writing-document #nc-root .writing-body [class*=FieldLabel],.writing-document #nc-root .writing-body [class*=FieldLabel]:before,.writing-document #nc-root .writing-body [class*=FieldLabel]:after{background:#eaf2ec!important;color:#375b4c!important;border-color:#d2e1d6!important}
+.writing-document #nc-root .writing-body .CodeMirror{background:#f1f5f2!important;color:#294b40!important}
+.writing-document #nc-root .writing-body .CodeMirror span{color:#294b40!important}
+.writing-document #nc-root .writing-body .CodeMirror-gutters{background:#e3ede5!important;border-color:#cfddd3!important}
+.writing-document #nc-root .writing-body .CodeMirror-cursor{border-left-color:#148672!important}
+
+/* Blue / white / grey authoring palette. Keep image and formula pixels untouched. */
+body{background:#fff!important;color:#171c24!important;--nb-bg:#fff;--nb-panel:#f1f6fc;--nb-line:#cbdbea;--nb-text:#172637;--nb-muted:#657c92;--nb-accent:#147ac0}
+#nc-root{color-scheme:light;color:#171c24!important}
+#loading,.owner-login-page,.owner-login-page form{background:#fff!important;color:#172637!important;border-color:#d3e2f0!important;box-shadow:0 10px 35px #2d668715}
+#loading h1,.owner-login-page h1{color:#127dca!important}
+.owner-login-page input[type=password]{background:#f6faff!important;color:#171c24!important;border-color:#b9d7ee!important;border-radius:6px}
+.owner-login-page button{background:#178bd3!important;color:#fff!important;border-radius:6px}.owner-login-page a,#loading a{color:#177dbe!important}
+#nc-root [class*="AppHeader"],#nc-root [class*="AppMainContainer"],#nc-root [class*="SidebarContainer"],#nc-root [class*="CollectionMain"],#nc-root [class*="EditorContainer"],#nc-root [class*="EditorControlPane"],#nc-root [class*="ControlPaneContainer"],#nc-root [class*="PreviewPaneContainer"],#nc-root [class*="ListCard"],#nc-root [class*="CollectionContainer"],#nc-root [class*="EditorInterface"],#nc-root [class*="CollectionTopContainer"],#nc-root [class*="cardTop"],#nc-root [class*="EntryEditor"],#nc-root [class*="ControlPane"]{background:#f5f8fc!important;color:#1c2b3b!important;border-color:#d6e3ef!important}
+#nc-root [class*="ControlContainer"],#nc-root [class*="StyledControl"],#nc-root [class*="ObjectWidget"],#nc-root [class*="Dropdown"],#nc-root [class*="MenuList"],#nc-root [class*="Option"],#nc-root [class*="Card"],#nc-root [class*="WidgetPreview"],#nc-root [class*="DateTimeControl"],#nc-root [class$="-control"]{background-color:#fff!important;color:#1c2b3b!important;border-color:#cddfeb!important}
+#nc-root input,#nc-root textarea,#nc-root [contenteditable=true]{background:#fff!important;color:#171c24!important;border-color:#cbdcea!important;caret-color:#1379c3}
+#nc-root h1,#nc-root h2,#nc-root h3,#nc-root label,#nc-root [class*="ControlLabel"],#nc-root [class*="FieldLabel"]{color:#263c51!important}
+#nc-root [class*="FieldLabel"]:after,#nc-root [class*="FieldLabel"]:before{background:#fff!important;border-color:#fff!important}
+#nc-root a,#nc-root [class*="ToolbarButton"],#nc-root [class*="SearchIcon"],#nc-root [class*="secondary"]{color:#137fc3!important}
+#nc-root [class*="ToolbarContainer"],#nc-root [class*="ControlBar"],#nc-root [class*="Toolbar"],#nc-root [class*="TopBarContainer"]{background:#eff6fc!important;color:#1c2b3b!important;border-color:#d3e2ef!important;box-shadow:0 2px 8px #3968860d!important}
+#nc-root [class*="Hint"],#nc-root [class*="Description"],#nc-root [class*="BackCollection"]{color:#667c91!important}
+#nc-root [class*="PrimaryButton"]{background:#1489d4!important;color:#fff!important}
+#nc-root button{border-radius:5px!important}
+#nc-root .sidebar-active{background:#e3f2fe!important;color:#0973ba!important}
+.writing-tools{background:#fff;border-bottom:1px solid #cbdff0;box-shadow:0 3px 10px #4276960c;color:#273a50}
+.writing-brand strong{color:#127ec7}.writing-tools span{color:#6c8195}
+.writing-view-actions a{color:#197db7}
+.writing-tools .writing-view-actions button{color:#24729f;background:#f5faff;border-color:#b9d9ee}
+.writing-tools button[aria-pressed=true],.writing-tools button[aria-expanded=true]{background:#dff0fe;border-color:#68b4e6;color:#086bb2}
+.writing-statusbar{background:#eff7fe;border-color:#cddfec;color:#60788e}
+.writing-document #nc-root [class*="ControlPaneContainer"]:not(.writing-fields){background:#f2f6fb!important;scrollbar-color:#b3c8dc #f2f6fb}
+.writing-document #nc-root .writing-title,.writing-document #nc-root .writing-body{background:#fff!important;border-color:#d7e2ee!important;box-shadow:0 10px 30px #3866860f}
+.writing-document #nc-root .writing-title input{color:#12283b!important;border-bottom-color:#dce7f0!important}
+.writing-document #nc-root .writing-body [contenteditable=true],.writing-document #nc-root .writing-body textarea{background:#fff!important;color:#171c24!important;caret-color:#167fca}
+.writing-document #nc-root .writing-body [contenteditable=true] p,.writing-document #nc-root .writing-body [contenteditable=true] li,.writing-document #nc-root .writing-body [contenteditable=true] span,.writing-document #nc-root .writing-body [contenteditable=true] h1,.writing-document #nc-root .writing-body [contenteditable=true] h2,.writing-document #nc-root .writing-body [contenteditable=true] h3{color:#171c24!important}
+.writing-document #nc-root .writing-body [class*="ToolbarContainer"]{background:#f0f7fd!important;border-color:#cee0ee!important}
+.writing-document #nc-root .writing-body [class*="ToolbarContainer"] button{color:#207bb3!important}
+.writing-document #nc-root .writing-body [class*="ToolbarContainer"] button:hover{background:#dcebfa!important}
+.writing-document #nc-root .writing-metadata{background:#fff!important;border-color:#d2e1ed!important;box-shadow:0 3px 12px #3c6e8c08}
+.writing-document #nc-root .writing-body [contenteditable=true] [class*=ControlContainer],.writing-document #nc-root .writing-body [contenteditable=true] [class*=ObjectWidget],.writing-document #nc-root .writing-body [contenteditable=true] [class*=ControlTopbar],.writing-document #nc-root .writing-body [class*=FieldLabel],.writing-document #nc-root .writing-body [class*=FieldLabel]:before,.writing-document #nc-root .writing-body [class*=FieldLabel]:after{background:#f2f7fc!important;color:#345d7d!important;border-color:#d3e1ee!important}
+.writing-document #nc-root .writing-body .CodeMirror{background:#f3f7fc!important;color:#182c40!important}.writing-document #nc-root .writing-body .CodeMirror span{color:#182c40!important}.writing-document #nc-root .writing-body .CodeMirror-gutters{background:#e9f1fa!important;border-color:#d3e0ec!important}
+.writing-document #nc-root .writing-body [contenteditable=true] code{background:#eaf3fc!important;color:#176ca8!important}
+.admin-return-blog{background:#eff8ff;color:#147cbd;border-color:#b3d5ed;box-shadow:0 4px 18px #366c9012}.admin-return-blog:hover{background:#e0f0fd;color:#086aa9}
+.note-trash{background:#fff3f5;color:#b34257;border-color:#edc4cc}.note-trash:hover{background:#ffe6ec;color:#9b2840}
+.notebook-assistant .assistant-launcher{background:#f1f8fe;color:#1685c8;border-color:#b9daed;box-shadow:3px 3px 0 #dceaf4}
+.notebook-assistant .assistant-status,.notebook-assistant .assistant-message{background:#f0f6fc;color:#263f55}.notebook-assistant .assistant-message.user{background:#e1f1ff;border-color:#45a6df}.notebook-assistant .assistant-send{background:#178bd4;color:#fff}.notebook-assistant .assistant-auth input{background:#fff;color:#172637;border-color:#c4daeb}.notebook-assistant .assistant-context,.notebook-assistant .assistant-hint{color:#647e93}
+.notebook-draft-status::after{color:#8c650f}
+
+#nc-root [class*="FieldLabel"],#nc-root .css-a8jran-container,#nc-root .css-lshhuz,#nc-root .css-5hiu9n,#nc-root .css-an6rk3{background:#fff!important;color:#263c51!important;border-color:#d2e2ef!important}
+.writing-document #nc-root .writing-body .css-lshhuz{padding:1px!important;background:#fff!important;border-color:#d9e5ef!important}
+#nc-root [class*="BackArrow"],#nc-root [class*="BackStatusUnchanged"]{color:#2285bd!important}
