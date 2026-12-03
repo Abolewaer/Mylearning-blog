@@ -35,7 +35,7 @@
             { label: '更新日期', name: 'updated', widget: 'datetime', required: false, format: 'YYYY-MM-DD HH:mm:ss' },
             { label: '分类', name: 'categories', widget: 'select', multiple: true, default: ['学习笔记'], options: ['学习笔记', '论文阅读', '项目实践', '工具与方法'] },
             { label: '标签', name: 'tags', widget: 'list', required: false, hint: '用逗号分隔，例如：Python, 机器学习' },
-            { label: '正文', name: 'body', widget: 'markdown', default: '## 问题与背景\n\n## 学习与实践\n\n## 总结与疑问', modes: ['rich_text', 'raw'], editor_components: ['image', 'code-block', 'latex'], hint: '可视化编辑中用 + 插入 LaTeX 公式；行内公式可在源码模式写 $...$，右侧实时预览。保存为草稿后，点击发布才会更新前台。' }
+            { label: '正文', name: 'body', widget: 'markdown', default: '## 问题与背景\n\n## 学习与实践\n\n## 总结与疑问', modes: ['rich_text', 'raw'], editor_components: ['image', 'code-block', 'latex', 'latex-inline'], hint: '公式直接显示，点击公式可修改；顶部 + 可插入公式，源码支持美元符号和括号分隔符。保存为草稿后，点击发布才会更新前台。' }
           ] },
         { name: 'pages', label: '关于我', files: [
           { name: 'about', label: '关于我', file: 'source/about/index.md', fields: [

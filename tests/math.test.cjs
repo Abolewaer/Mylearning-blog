@@ -41,3 +41,23 @@ test('invalid TeX is visible and cannot become trusted HTML', () => {
   assert.match(md.render('$$\n\\notacommand{x}\n$$'), /color:/);
   assert.doesNotMatch(md.render('$$\n\\href{javascript:alert(1)}{x}\n$$'), /href="javascript:/);
 });
+
+
+test('all formula delimiters normalize escaped subscripts, including doubled bracket escapes',()=>{
+  const {bracketPairs,normalizeTex,blockPattern,inlinePattern,readFormula,writeFormula}=require('../lib/math-formats.cjs');
+  const slash=String.fromCharCode(92),nl=String.fromCharCode(10);
+  const pairs=[{open:'$$',close:'$$',display:true},{open:'$',close:'$',display:false},...bracketPairs];
+  for(const pair of pairs){
+    const tex='h_t=f(x_t,h'+slash+'_{t-1})',source=pair.open+tex+pair.close;
+    const html=md.render(source);
+    assert.match(html,/class="katex"/);assert.doesNotMatch(html,/katex-error/);
+    assert.equal((html.match(/<msub>/g)||[]).length,3);
+    const match=inlinePattern.exec(source);assert.equal(match[0],source);
+    assert.equal(readFormula(source).tex,'h_t=f(x_t,h_{t-1})');
+    assert.equal(writeFormula(readFormula(source)),pair.open+'h_t=f(x_t,h_{t-1})'+pair.close);
+    if(pair.display)assert.equal(blockPattern.exec(source+nl+nl+'文字')[0],source);
+    assert.doesNotMatch(md.render('`'+source+'`'),/class="katex"/);
+  }
+  assert.equal(normalizeTex(slash+'text{file'+slash+'_name}+h'+slash+'_{t-1}'),slash+'text{file'+slash+'_name}+h_{t-1}');
+  assert.equal(blockPattern.exec('前面的文字'+nl+nl+'$$x$$'),null);
+});

@@ -195,3 +195,15 @@ body{background:#fff!important;color:#171c24!important;--nb-bg:#fff;--nb-panel:#
 .writing-document #nc-root .writing-body .cms-editor-visual:focus-within,
 .writing-document #nc-root .writing-body [class$="-Editor"]:focus-within,
 .writing-document #nc-root .writing-body .css-lshhuz:focus-within{outline:none!important;box-shadow:none!important;border-color:transparent!important}
+
+.writing-document #nc-root .writing-body .notebook-math-block,.writing-document #nc-root .writing-body .notebook-math-block [class*=ControlContainer],.writing-document #nc-root .writing-body .notebook-math-block [class*=ObjectWidget]{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:8px 0!important}
+.writing-document #nc-root .writing-body .notebook-math-block [class*=ControlTopbar],.writing-document #nc-root .writing-body .notebook-math-block [class*=ExpandButton]{display:none!important}
+#nc-root .writing-body .notebook-formula{display:block;width:100%;border:0!important;box-shadow:none!important;background:transparent!important;color:#171c24!important;padding:6px!important;cursor:pointer;overflow-x:auto}
+#nc-root .writing-body .notebook-formula:hover{background:#f1f8ff!important}
+.notebook-inline-formula{display:inline-block;cursor:pointer;max-width:100%}
+.notebook-formula-dialog{width:min(620px,92vw);border:1px solid #bed7ec;border-radius:10px;padding:24px;color:#172637;background:#fff;box-shadow:0 20px 80px #16334e33;font-family:SimHei,sans-serif}
+.notebook-formula-dialog::backdrop{background:#132b4a55}.notebook-formula-dialog h2{margin:0 0 18px;font-size:20px}.notebook-formula-dialog textarea{display:block;box-sizing:border-box;width:100%;padding:12px;margin-top:8px;border:1px solid #c4d9ec;line-height:1.6;font-family:monospace;resize:vertical}.notebook-formula-live{overflow:auto;padding:18px 0;min-height:50px}.notebook-formula-dialog footer{display:flex;justify-content:flex-end;gap:12px}.notebook-formula-dialog button{padding:8px 20px;border:1px solid #bed7ec;border-radius:5px;cursor:pointer}.notebook-formula-dialog button[value=confirm]{background:#1489d4;color:white;border-color:#1489d4}
+
+.writing-document #nc-root .writing-body .notebook-math-block [class*=TopBarContainer]{display:none!important}
+.writing-document #nc-root .writing-body .notebook-math-block [id]{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+.writing-document #nc-root .writing-body .notebook-math-block .katex-display{margin:.4em 0!important}
